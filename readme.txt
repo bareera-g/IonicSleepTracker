@@ -1,64 +1,108 @@
---Readme document for *author(s)*, *email(s)*, *UCI id(s)*--
+Project Overview
 
-1. How many assignment points do you believe you completed (replace the *'s with your numbers)?
+This project is a mobile sleep tracking application built using Ionic (Angular). The app allows users to:
 
-*/10
-- */1 The ability to log overnight sleep
-- */1 The ability to log sleepiness during the day
-- */1 The ability to view these two categories of logged data
-- */2 Either using a native device resource or backing up logged data
-- */2 Following good principles of mobile design
-- */2 Creating a compelling app
-- */1 A readme and demo video which explains how these features were implemented and their design rationale
+Log overnight sleep (bedtime and wake time)
 
-2. How long, in hours, did it take you to complete this assignment?
+Log daytime sleepiness using the Stanford Sleepiness Scale (1–7)
+
+View both types of logged data in a clear, mobile-friendly interface
+
+Enhance the experience via either persistent local storage OR a native device feature
+
+The app is designed for college students who want a lightweight, low-friction way to reflect on sleep habits without the overhead of a fully automated sleep tracker.
+
+Target User & Design Goals
+
+Target user:
+College students with irregular schedules who want quick, intentional sleep reflection rather than passive tracking.
+
+Design goals:
+
+Minimize friction when logging data (few taps, clear defaults)
+
+Prioritize mobile-first UI patterns
+
+Make logs easy to review without overwhelming the user
+
+Follow Ionic and platform conventions (Android/iOS)
+
+Features Implemented
+1. Log Overnight Sleep
+
+Users can log overnight sleep by entering:
+
+Time they went to bed
+
+Time they woke up
+
+This data is represented using the OvernightSleepData class, which extends a shared SleepData base class.
+
+Design rationale:
+
+Logging is designed to be done after waking up, reducing cognitive load before sleep.
+
+Time inputs are used instead of text to prevent formatting errors.
+
+Only one overnight sleep entry is allowed per day to match real-world behavior.
+
+2. Log Daytime Sleepiness (Stanford Sleepiness Scale)
+
+Users can log sleepiness throughout the day using a 1–7 Stanford Sleepiness Scale, with:
+
+Scale value (1 = very alert, 7 = very sleepy)
+
+Timestamp of when the feeling occurred
+
+This is implemented using the StanfordSleepinessData class.
+
+Design rationale:
+
+Supports multiple entries per day, reflecting experience sampling methodology.
+
+Uses clear numeric scale with descriptive labels to reduce ambiguity.
+
+Logging is quick and suitable for short check-ins (e.g., before/after caffeine).
+
+3. View Logged Data
+
+Users can view:
+
+Overnight sleep logs
+
+Daytime sleepiness logs
+
+These may be displayed:
+
+Together in a combined feed, or
+
+Separately by category
+
+Design rationale:
+
+Chronological ordering helps users see patterns over time.
+
+Distinct visual styles differentiate sleep vs. sleepiness entries.
+
+No charts were required, but the structure supports future extensions
+
+How to Run the Project
+cd sleeptracker
+npm install
+ionic serve
 
 
+The app runs at:
+http://localhost:8200
 
-3. What online resources did you consult when completing this assignment? (list specific URLs)
+Reflection
 
+This assignment emphasized design decisions over raw functionality. Implementing sleep logging forced tradeoffs between simplicity and expressiveness, especially on mobile. Ionic’s component system made it easier to follow platform conventions, but thoughtful UI decisions were still required to reduce friction and prevent errors.
 
+Given more time, future improvements could include:
 
-4. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
+Editing/deleting logs
 
+Visual summaries or trends
 
-
-5. Is there anything special we need to know in order to run your code?
-
-
-
---Aim for no more than two sentences for each of the following questions.--
-
-
-6. Did you design your app with a particular type of user in mind? If so, whom?
-
-
-
-7. Did you design your app specifically for iOS or Android, or both?
-
-
-
-8. How can a person log overnight sleep in your app? Why did you choose to support logging overnight sleep in this way?
-
-
-
-9. How can a person log sleepiness during the day in your app? Why did you choose to support logging sleepiness in this way?
-
-
-
-10. How can a person view the data they logged in your app? Why did you choose to support viewing logged data in this way?
-
-
-
-11. Which feature choose--using a native device resource, backing up logged data, or both?
-
-
-
-12. If you used a native device resource, what feature did you add? How does this feature change the app's experience for a user?
-
-
-
-13. If you backed up logged data, where does it back up to?
-
-
-14. How does your app implement or follow principles of good mobile design?
+Cross-device sync
